@@ -1,0 +1,345 @@
+from pathlib import Path
+
+from textwrap import dedent
+
+html = dedent("""
+
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Cartografía Social Interactiva</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+
+body{
+
+font-family:Poppins,sans-serif;
+
+background:linear-gradient(180deg,#e8f5e9,#f5fff5);
+
+overflow-x:hidden;
+
+}
+
+.hero{
+
+height:100vh;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+text-align:center;
+
+background:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),
+
+url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e') center/cover;
+
+color:white;
+
+}
+
+.hero h1{font-size:4rem;animation:fade 2s}
+
+.hero p{max-width:700px;margin:20px auto}
+
+.btn{
+
+display:inline-block;padding:15px 30px;background:#4caf50;color:white;
+
+text-decoration:none;border-radius:40px;transition:.3s
+
+}
+
+.btn:hover{transform:translateY(-5px) scale(1.05)}
+
+nav{
+
+position:fixed;top:0;width:100%;z-index:999;
+
+background:rgba(20,20,20,.7);backdrop-filter:blur(10px);
+
+padding:15px;
+
+}
+
+nav ul{display:flex;justify-content:center;gap:25px;list-style:none}
+
+nav a{color:white;text-decoration:none}
+
+section{padding:80px 8%}
+
+h2{text-align:center;margin-bottom:30px;color:#1b5e20}
+
+.map-container{
+
+background:white;padding:20px;border-radius:20px;
+
+box-shadow:0 10px 30px rgba(0,0,0,.15)
+
+}
+
+.map-container img{
+
+width:100%;border-radius:15px;transition:.4s
+
+}
+
+.map-container img:hover{transform:scale(1.02)}
+
+.cards{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+
+gap:20px;
+
+}
+
+.card{
+
+background:rgba(255,255,255,.8);
+
+backdrop-filter:blur(8px);
+
+padding:20px;border-radius:18px;
+
+box-shadow:0 8px 20px rgba(0,0,0,.1);
+
+transition:.4s;
+
+}
+
+.card:hover{transform:translateY(-10px)}
+
+.counter{
+
+font-size:3rem;font-weight:bold;color:#2e7d32;
+
+}
+
+.stats{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+
+gap:20px;text-align:center;
+
+}
+
+.timeline{
+
+border-left:4px solid #4caf50;
+
+padding-left:20px;
+
+}
+
+.timeline div{margin:20px 0}
+
+footer{
+
+background:#1b5e20;color:white;text-align:center;padding:30px;
+
+}
+
+.reveal{opacity:0;transform:translateY(40px);transition:1s}
+
+.reveal.active{opacity:1;transform:translateY(0)}
+
+@keyframes fade{
+
+from{opacity:0;transform:translateY(30px)}
+
+to{opacity:1;transform:translateY(0)}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav>
+
+<ul>
+
+<li><a href="#inicio">Inicio</a></li>
+
+<li><a href="#mapa">Mapa</a></li>
+
+<li><a href="#hallazgos">Hallazgos</a></li>
+
+<li><a href="#estadisticas">Estadísticas</a></li>
+
+<li><a href="#propuestas">Propuestas</a></li>
+
+</ul>
+
+</nav>
+
+<section class="hero" id="inicio">
+
+<div>
+
+<h1>🌎 Cartografía Social Interactiva</h1>
+
+<p>Exploración ambiental y comunitaria mediante observación participativa del territorio.</p>
+
+<a href="#mapa" class="btn">Explorar Proyecto</a>
+
+</div>
+
+</section>
+
+<section id="mapa" class="reveal">
+
+<h2>🗺️ Mapa Elaborado</h2>
+
+<div class="map-container">
+
+<img src="WhatsApp Image 2026-06-03 at 12.12.59 PM.jpeg">
+
+</div>
+
+</section>
+
+<section id="hallazgos" class="reveal">
+
+<h2>🔍 Hallazgos Principales</h2>
+
+<div class="cards">
+
+<div class="card"><h3>🌱 Siembra</h3><p>Áreas con potencial agrícola y espacios verdes.</p></div>
+
+<div class="card"><h3>💧 Agua</h3><p>Fuentes hídricas importantes para la comunidad.</p></div>
+
+<div class="card"><h3>⚠️ Contaminación</h3><p>Zonas que requieren intervención ambiental.</p></div>
+
+<div class="card"><h3>🔊 Ruido</h3><p>Focos de contaminación sonora identificados.</p></div>
+
+<div class="card"><h3>🛡️ Seguridad</h3><p>Espacios percibidos como seguros por la comunidad.</p></div>
+
+<div class="card"><h3>🏫 Infraestructura</h3><p>Escuela, biblioteca, iglesia y comercio local.</p></div>
+
+</div>
+
+</section>
+
+<section id="estadisticas" class="reveal">
+
+<h2>📊 Indicadores</h2>
+
+<div class="stats">
+
+<div><div class="counter" data-target="5">0</div><p>Categorías analizadas</p></div>
+
+<div><div class="counter" data-target="6">0</div><p>Puntos de interés</p></div>
+
+<div><div class="counter" data-target="3">0</div><p>Áreas ambientales</p></div>
+
+<div><div class="counter" data-target="100">0</div><p>% Participación</p></div>
+
+</div>
+
+</section>
+
+<section id="propuestas" class="reveal">
+
+<h2>🌿 Propuestas de Mejora</h2>
+
+<div class="timeline">
+
+<div><strong>Reforestación:</strong> aumentar cobertura vegetal.</div>
+
+<div><strong>Limpieza:</strong> reducir residuos en zonas críticas.</div>
+
+<div><strong>Educación:</strong> campañas ambientales comunitarias.</div>
+
+<div><strong>Protección:</strong> conservación de recursos hídricos.</div>
+
+</div>
+
+</section>
+
+<footer>
+
+<h3>Proyecto de Cartografía Social</h3>
+
+<p>Versión interactiva con animaciones, navegación y efectos visuales.</p>
+
+</footer>
+
+<script>
+
+const observer=new IntersectionObserver(entries=>{
+
+entries.forEach(e=>{
+
+if(e.isIntersecting)e.target.classList.add('active');
+
+});
+
+});
+
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+const counters=document.querySelectorAll('.counter');
+
+counters.forEach(counter=>{
+
+const update=()=>{
+
+const target=+counter.dataset.target;
+
+const current=+counter.innerText;
+
+const inc=Math.ceil(target/40);
+
+if(current<target){
+
+counter.innerText=current+inc;
+
+setTimeout(update,40);
+
+}else{
+
+counter.innerText=target;
+
+}
+
+}
+
+update();
+
+});
+
+</script>
+
+</body>
+
+</html>
+
+""")
+
+path="/mnt/data/cartografia_social_pro.html"
+
+Path(path).write_text(html,encoding="utf-8")
+
+print(path)
